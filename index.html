@@ -175,6 +175,7 @@
       var showInfo = [];
       var currentPattern = "off";
       var currentSpeed;
+      var lastAnimationState = null;
       window.addEventListener('load', initWebSocket);
 
       function initWebSocket() {
@@ -197,12 +198,23 @@
           showInfo = data.shows || [];
           localStorage.setItem("lightserver.showInfo", JSON.stringify(data));
           buildShowSwitches();
-          configureSpeedSlider();
+          // The animation state is sent when the socket connects, so it
+          // usually arrives before showInfo. Re-apply it now that the show
+          // switches and capabilities are known.
+          if (lastAnimationState)
+            applyAnimationState(lastAnimationState);
+          else
+            configureSpeedSlider();
           return;
         }
 
         if (data.type !== "animation") return;
 
+        lastAnimationState = data;
+        applyAnimationState(data);
+      }
+
+      function applyAnimationState(data) {
         currentPattern = data.pattern || "off";
         if (data.speed !== undefined) currentSpeed = data.speed;
         configureSpeedSlider();
