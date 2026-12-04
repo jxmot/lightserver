@@ -468,7 +468,7 @@ size_t getAnimationInfo(AnimationInfo* info, size_t maxCount)
         info[i].maxDuration = animationInfoDefinitions[i].maxDuration;
     }
 
-    return count;
+    return copyCount;
 }
 
 void getAnimationState(AnimationStateSnapshot& snapshot)

@@ -41,4 +41,5 @@ struct AnimationInfo
     uint16_t maxDuration;
 };
 
+// Fills at most maxCount entries of info and returns the number filled.
 size_t getAnimationInfo(AnimationInfo* info, size_t maxCount);
