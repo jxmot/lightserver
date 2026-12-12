@@ -187,6 +187,8 @@ WiFi.onEvent(onWiFiEvent, WiFiEvent_t::ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
 
 The event callback records the disconnect rather than directly starting an animation. `loop()` calls `consumeWiFiDisconnectedEvent()` and starts `wifierror` from the normal application context.
 
+Failed attempts during the initial connection also raise this event, because the ESP32 core retries the connection by itself. `initWiFi()` discards those once the connection succeeds, so only a disconnect after the station is connected starts `wifierror`.
+
 Automatic Wi-Fi reconnection after a disconnect is not currently implemented.
 
 ---

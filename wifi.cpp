@@ -27,6 +27,10 @@ bool initWiFi()
 
         delay(500);
     }
+
+    // Failed attempts while connecting also raise STA_DISCONNECTED (the
+    // core retries on its own). They are not a lost connection.
+    wifiDisconnectedEvent = false;
     return true;
 }
 
